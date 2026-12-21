@@ -1,41 +1,40 @@
-# Sreerag K P
+# Sreerag KP
 
-> Software engineer specializing in Android development (Kotlin), cross-platform
-> mobile (React Native), and backend services (TypeScript / Node.js / Express).
+> Senior Full Stack Engineer with nearly 8 years of experience building secure,
+> scalable SaaS platforms in TypeScript, React, Next.js, Node.js/Express and PostgreSQL.
+> Based in Kerala, India. Open to remote.
 
-This file provides a structured, plain-text summary of this site for AI agents
-and language models. The canonical, human-facing version of this content lives
-at https://portfolio-28e2b.web.app/
+Canonical site: https://sreeragkp.com/
+Resume (PDF): https://sreeragkp.com/assets/Sreerag_KP_Resume.pdf
 
-## Identity
-- Name: Sreerag K P
-- Role: Software Engineer
-- GitHub: https://github.com/iamsreeragkp
+## Contact
+- Email: srrgkp65@gmail.com
 - LinkedIn: https://www.linkedin.com/in/sreerag-kp-skp/
-- Contact email: srrgkp65@gmail.com
+- GitHub: https://github.com/iamsreeragkp
 
-## Skills
-- Mobile: Kotlin, Android SDK, Jetpack WorkManager, Jetpack DataStore, React Native, Google Maps Platform
-- Web & Backend: TypeScript, JavaScript, Node.js, Express.js, HTML5, CSS3
-- Cloud & Tools: Firebase Authentication, Firebase Hosting, Git & GitHub, REST APIs
+## Experience
+- Full Stack Developer, Forthcode Technologies, Bengaluru — Oct 2025 to present
+- Senior Software Developer, Team Lead, Vonnue Innovations Pvt Ltd, Sultan Bathery — Dec 2021 to Oct 2025
+- Software Developer (Freelance), Palakkad — Feb 2019 to Dec 2021
 
-## Featured Projects
-- react-native-otp-input — Reusable OTP input component for React Native.
-  https://github.com/iamsreeragkp/react-native-otp-input
-- express-app-template — TypeScript starter template for Express.js backend services.
-  https://github.com/iamsreeragkp/express-app-template
-- GoogleMaps-Demo — Android app integrating the Google Maps SDK. (Kotlin)
-  https://github.com/iamsreeragkp/GoogleMaps-Demo
-- Firebase_authentication_demo_project — Android app demonstrating Firebase Authentication flows. (Kotlin)
-  https://github.com/iamsreeragkp/Firebase_authentication_demo_project
-- work-manager-project — Android project using Jetpack WorkManager for background tasks. (Kotlin)
-  https://github.com/iamsreeragkp/work-manager-project
-- preferences-datastore-project — Android project using Jetpack DataStore for local storage. (Kotlin)
-  https://github.com/iamsreeragkp/preferences-datastore-project
+## Education
+- B.Tech, Mechanical Engineering, National Institute of Technology Calicut — 2018
 
-Full repository list: https://github.com/iamsreeragkp?tab=repositories
+## Selected projects
+- AI-Driven Financial Ledger — event-driven tax and ledger system (React, React Native, AWS Lambda, Kafka, Auth0)
+- AI-Driven Sports Scouting — offline-first app with speech-to-text and data sync (React, React Native, Express.js)
+- Mental Health Support — psychologist consultation app on self-hosted Jitsi (React, React Native, Jitsi)
+- White-Labeled Tenant Management — ticketing, facility booking and social features, deployed as five apps (React, React Native)
 
-## Notes for agents
-- This is a personal portfolio site, single page, statically hosted on Firebase Hosting.
-- Structured data (schema.org Person + WebSite) is embedded as JSON-LD in the page <head>.
-- To contact Sreerag, use the email address above or the LinkedIn profile link.
+## Open source
+- https://github.com/iamsreeragkp/express-app-template
+- https://github.com/iamsreeragkp/react-native-otp-input
+
+## Core skills
+TypeScript, JavaScript, Python, React, Next.js, React Native, Angular, Node.js, Express.js,
+GraphQL, REST, PostgreSQL, MySQL, MongoDB, Redis, Kafka, AWS, GCP, Docker, Firebase,
+Jest, React Testing Library, Playwright, GitHub Actions, GitLab CI, OAuth 2.0, JWT, Auth0.
+
+## Blog
+Technical articles: https://sreeragkp.com/blog
+- What’s blocking the release? Building an agentic ticket chatbot for Discord and Slack (21 Dec 2026): https://sreeragkp.com/blog/agentic-ticket-chatbot
