@@ -169,10 +169,11 @@
       const max = Math.max(document.documentElement.scrollHeight - vh, 1);
       const p = Math.min(window.scrollY / max, 1);           // 0 → 1 down the page
       const wave = Math.sin(p * Math.PI * 2);                  // -1 → 1 → -1
-      if (blobs[0]) blobs[0].style.transform = `translate3d(${-p * vw * 0.35}px, ${p * vh * 0.55}px, 0) scale(${1 + p * 0.25})`;
-      if (blobs[1]) blobs[1].style.transform = `translate3d(${p * vw * 0.4}px, ${-p * vh * 0.45}px, 0) scale(${1.15 - p * 0.2})`;
-      if (blobs[2]) blobs[2].style.transform = `translate3d(${wave * vw * 0.14}px, ${-wave * vh * 0.1}px, 0) scale(${1 + Math.abs(wave) * 0.3})`;
-      if (bgArt) bgArt.style.transform = `translate3d(${mx}px, ${my - p * 70}px, 0) scale(${1 + p * 0.06})`;
+      if (blobs[0]) blobs[0].style.transform = `translate3d(${-p * vw * 0.7}px, ${p * vh * 0.9}px, 0) scale(${1 + p * 0.35})`;
+      if (blobs[1]) blobs[1].style.transform = `translate3d(${p * vw * 0.75}px, ${-p * vh * 0.85}px, 0) scale(${1.2 - p * 0.3})`;
+      if (blobs[2]) blobs[2].style.transform = `translate3d(${wave * vw * 0.3}px, ${-wave * vh * 0.22}px, 0) scale(${1 + Math.abs(wave) * 0.45})`;
+      if (blobs[3]) blobs[3].style.transform = `translate3d(${-wave * vw * 0.45}px, ${-p * vh * 0.7}px, 0) scale(${1 + p * 0.4})`;
+      if (bgArt) bgArt.style.transform = `translate3d(${mx}px, ${my - p * 140}px, 0) scale(${1 + p * 0.1})`;
     };
     const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
     window.addEventListener("scroll", queue, { passive: true });

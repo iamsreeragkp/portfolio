@@ -62,23 +62,28 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .bg-gradient { position: fixed; inset: 0; z-index: -3; pointer-events: none; overflow: hidden; }
 .blob { position: absolute; border-radius: 50%; will-change: transform; }
 .blob-1 {
-  width: 75vmax; height: 75vmax; top: -32vmax; right: -24vmax;
-  background: radial-gradient(closest-side, rgba(214, 216, 226, .085), rgba(214, 216, 226, .03) 55%, rgba(214, 216, 226, 0));
+  width: 70vmax; height: 70vmax; top: -22vmax; right: -16vmax;
+  background: radial-gradient(closest-side, rgba(205, 210, 225, .2), rgba(205, 210, 225, .08) 50%, rgba(205, 210, 225, 0));
 }
 .blob-2 {
-  width: 65vmax; height: 65vmax; bottom: -34vmax; left: -26vmax;
-  background: radial-gradient(closest-side, rgba(112, 124, 146, .11), rgba(112, 124, 146, .035) 55%, rgba(112, 124, 146, 0));
+  width: 66vmax; height: 66vmax; bottom: -24vmax; left: -20vmax;
+  background: radial-gradient(closest-side, rgba(96, 114, 150, .3), rgba(96, 114, 150, .1) 50%, rgba(96, 114, 150, 0));
 }
 .blob-3 {
-  width: 48vmax; height: 48vmax; top: 30%; left: 34%;
-  background: radial-gradient(closest-side, rgba(176, 176, 186, .055), rgba(176, 176, 186, 0));
+  width: 50vmax; height: 50vmax; top: 22%; left: 28%;
+  background: radial-gradient(closest-side, rgba(165, 170, 186, .13), rgba(165, 170, 186, 0));
+}
+.blob-4 {
+  width: 42vmax; height: 42vmax; top: 48%; right: -12vmax;
+  background: radial-gradient(closest-side, rgba(198, 244, 50, .085), rgba(198, 244, 50, .025) 50%, rgba(198, 244, 50, 0));
 }
 
 /* AI-generated contour texture, fixed behind everything */
 .bg-art {
-  position: fixed; inset: -24px; z-index: -2; pointer-events: none;
+  position: fixed; inset: -24px -24px -200px; z-index: -2; pointer-events: none;
+  mix-blend-mode: lighten; /* dark base drops out, only the contour lines sit over the gradients */
   background: url("/assets/img/bg-contours.webp") 75% 0 / cover no-repeat;
-  opacity: .8; will-change: transform;
+  opacity: 1; will-change: transform;
   transition: transform .35s linear;
 }
 .bg-art::after {
@@ -264,7 +269,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 
 /* ---------- Sections ---------- */
 .section { padding: var(--section) 0; border-top: 1px solid var(--line); }
-.section-raised { background: rgba(18, 18, 21, .6); }
+.section-raised { background: rgba(18, 18, 21, .3); }
 .section-head { margin-bottom: clamp(2.75rem, 6vw, 4.5rem); }
 
 /* ---------- Projects (accordion) ---------- */
