@@ -31,7 +31,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); -webkit-text-size-adjust: 100%; background: var(--bg); }
 body {
   margin: 0;
-  background: var(--bg);
+  background: transparent; /* root (html) carries the colour so fixed background layers show through */
   color: var(--text);
   font-family: var(--sans);
   font-size: 1.0625rem;
@@ -57,6 +57,19 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   background: var(--text); color: var(--bg); padding: .75rem 1rem; border-radius: 8px; font-weight: 500;
 }
 .skip-link:focus { top: 1rem; }
+
+/* AI-generated contour texture, fixed behind everything */
+.bg-art {
+  position: fixed; inset: -24px; z-index: -2; pointer-events: none;
+  background: url("/assets/img/bg-contours.webp") 75% 0 / cover no-repeat;
+  opacity: .8; will-change: transform;
+  transition: transform 1.2s var(--ease);
+}
+.bg-art::after {
+  /* keep the lower half calm so body text stays crisp */
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 0%, transparent 45%, rgba(14, 14, 16, .55) 100%);
+}
 
 /* Background column lines */
 .grid-lines {
@@ -235,7 +248,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 
 /* ---------- Sections ---------- */
 .section { padding: var(--section) 0; border-top: 1px solid var(--line); }
-.section-raised { background: var(--bg-2); }
+.section-raised { background: rgba(18, 18, 21, .6); }
 .section-head { margin-bottom: clamp(2.75rem, 6vw, 4.5rem); }
 
 /* ---------- Projects (accordion) ---------- */
@@ -410,6 +423,10 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
+  .header-inner { gap: 1rem; }
+  .logo-text { display: none; }
+  .nav { gap: 0; }
+  .nav a { padding: .5rem .6rem; }
   .hero-grid { grid-template-columns: 1fr; }
   .spec { max-width: 560px; }
   .exp { grid-template-columns: 1fr; gap: 1.5rem; }

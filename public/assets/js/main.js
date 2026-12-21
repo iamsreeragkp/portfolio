@@ -158,6 +158,19 @@
     });
   }
 
+  /* ---------- Background texture: gentle drift with the mouse ---------- */
+  const bgArt = $("#bgArt");
+  if (bgArt && finePointer && !reduced) {
+    let pending = false, px = 0, py = 0;
+    window.addEventListener("pointermove", (e) => {
+      px = (e.clientX / window.innerWidth - 0.5) * -18;
+      py = (e.clientY / window.innerHeight - 0.5) * -12;
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(() => { bgArt.style.transform = `translate3d(${px}px, ${py}px, 0)`; pending = false; });
+    }, { passive: true });
+  }
+
   /* ---------- Copy email ---------- */
   const copyBtn = $("#copyEmail");
   const toast = $("#toast");
