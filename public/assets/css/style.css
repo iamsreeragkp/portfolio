@@ -82,8 +82,8 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
    Pure-black base + screen blending = only the lines add light, on top of the gradients.
    Scroll + mouse move them via `transform` (main.js); a slow idle drift uses `translate`. */
 .bg-art {
-  position: fixed; inset: -320px -160px -520px; z-index: -2; pointer-events: none;
-  mix-blend-mode: screen; opacity: .72;
+  position: fixed; inset: -220px -120px -340px; z-index: -2; pointer-events: none;
+  mix-blend-mode: screen; opacity: .5;
   background: url("/assets/img/bg-pattern.webp") center / cover no-repeat;
   will-change: transform; transition: transform .25s linear;
   -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .85) 55%, rgba(0, 0, 0, .6) 100%);
@@ -91,8 +91,8 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   animation: patternDrift 38s ease-in-out infinite alternate;
 }
 .bg-art-2 {
-  opacity: .26;
-  background-size: 210% auto; background-position: 35% 55%;
+  opacity: .14;
+  background-size: 160% auto; background-position: 35% 55%;
   animation-duration: 52s; animation-direction: alternate-reverse;
 }
 @keyframes patternDrift {

@@ -175,8 +175,8 @@
       if (blobs[2]) blobs[2].style.transform = `translate3d(${wave * vw * 0.3}px, ${-wave * vh * 0.22}px, 0) scale(${1 + Math.abs(wave) * 0.45})`;
       if (blobs[3]) blobs[3].style.transform = `translate3d(${-wave * vw * 0.45}px, ${-p * vh * 0.7}px, 0) scale(${1 + p * 0.4})`;
       // Main pattern rises and turns slightly as you scroll; the mirrored depth layer sinks the other way, slower
-      if (bgArt) bgArt.style.transform = `translate3d(${mx}px, ${my - p * 460}px, 0) rotate(${p * 6}deg) scale(${1 + p * 0.12})`;
-      if (bgArt2) bgArt2.style.transform = `translate3d(${-mx * 0.6 + p * vw * 0.08}px, ${-my * 0.6 + p * 300}px, 0) rotate(${-p * 4}deg) scale(-1.1, 1.1)`;
+      if (bgArt) bgArt.style.transform = `translate3d(${mx}px, ${my - p * 300}px, 0) rotate(${p * 3}deg) scale(${1 + p * 0.06})`;
+      if (bgArt2) bgArt2.style.transform = `translate3d(${-mx * 0.6 + p * vw * 0.08}px, ${-my * 0.6 + p * 200}px, 0) rotate(${-p * 2}deg) scale(-1.05, 1.05)`;
     };
     const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
     window.addEventListener("scroll", queue, { passive: true });
