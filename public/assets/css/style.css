@@ -58,12 +58,28 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 }
 .skip-link:focus { top: 1rem; }
 
+/* Soft gradient fields, drift with scroll (driven from main.js) */
+.bg-gradient { position: fixed; inset: 0; z-index: -3; pointer-events: none; overflow: hidden; }
+.blob { position: absolute; border-radius: 50%; will-change: transform; }
+.blob-1 {
+  width: 75vmax; height: 75vmax; top: -32vmax; right: -24vmax;
+  background: radial-gradient(closest-side, rgba(214, 216, 226, .085), rgba(214, 216, 226, .03) 55%, rgba(214, 216, 226, 0));
+}
+.blob-2 {
+  width: 65vmax; height: 65vmax; bottom: -34vmax; left: -26vmax;
+  background: radial-gradient(closest-side, rgba(112, 124, 146, .11), rgba(112, 124, 146, .035) 55%, rgba(112, 124, 146, 0));
+}
+.blob-3 {
+  width: 48vmax; height: 48vmax; top: 30%; left: 34%;
+  background: radial-gradient(closest-side, rgba(176, 176, 186, .055), rgba(176, 176, 186, 0));
+}
+
 /* AI-generated contour texture, fixed behind everything */
 .bg-art {
   position: fixed; inset: -24px; z-index: -2; pointer-events: none;
   background: url("/assets/img/bg-contours.webp") 75% 0 / cover no-repeat;
   opacity: .8; will-change: transform;
-  transition: transform 1.2s var(--ease);
+  transition: transform .35s linear;
 }
 .bg-art::after {
   /* keep the lower half calm so body text stays crisp */

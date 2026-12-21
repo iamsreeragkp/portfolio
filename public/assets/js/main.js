@@ -158,17 +158,33 @@
     });
   }
 
-  /* ---------- Background texture: gentle drift with the mouse ---------- */
+  /* ---------- Background: gradients drift with scroll, contours with scroll + mouse ---------- */
   const bgArt = $("#bgArt");
-  if (bgArt && finePointer && !reduced) {
-    let pending = false, px = 0, py = 0;
-    window.addEventListener("pointermove", (e) => {
-      px = (e.clientX / window.innerWidth - 0.5) * -18;
-      py = (e.clientY / window.innerHeight - 0.5) * -12;
-      if (pending) return;
-      pending = true;
-      requestAnimationFrame(() => { bgArt.style.transform = `translate3d(${px}px, ${py}px, 0)`; pending = false; });
-    }, { passive: true });
+  const blobs = $$(".blob");
+  if ((bgArt || blobs.length) && !reduced) {
+    let mx = 0, my = 0, queued = false;
+    const paint = () => {
+      queued = false;
+      const vw = window.innerWidth, vh = window.innerHeight;
+      const max = Math.max(document.documentElement.scrollHeight - vh, 1);
+      const p = Math.min(window.scrollY / max, 1);           // 0 → 1 down the page
+      const wave = Math.sin(p * Math.PI * 2);                  // -1 → 1 → -1
+      if (blobs[0]) blobs[0].style.transform = `translate3d(${-p * vw * 0.35}px, ${p * vh * 0.55}px, 0) scale(${1 + p * 0.25})`;
+      if (blobs[1]) blobs[1].style.transform = `translate3d(${p * vw * 0.4}px, ${-p * vh * 0.45}px, 0) scale(${1.15 - p * 0.2})`;
+      if (blobs[2]) blobs[2].style.transform = `translate3d(${wave * vw * 0.14}px, ${-wave * vh * 0.1}px, 0) scale(${1 + Math.abs(wave) * 0.3})`;
+      if (bgArt) bgArt.style.transform = `translate3d(${mx}px, ${my - p * 70}px, 0) scale(${1 + p * 0.06})`;
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    if (finePointer) {
+      window.addEventListener("pointermove", (e) => {
+        mx = (e.clientX / window.innerWidth - 0.5) * -18;
+        my = (e.clientY / window.innerHeight - 0.5) * -12;
+        queue();
+      }, { passive: true });
+    }
+    paint();
   }
 
   /* ---------- Copy email ---------- */
