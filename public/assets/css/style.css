@@ -78,18 +78,27 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   background: radial-gradient(closest-side, rgba(198, 244, 50, .13), rgba(198, 244, 50, .04) 50%, rgba(198, 244, 50, 0));
 }
 
-/* AI-generated contour texture, fixed behind everything */
+/* AI-generated contour pattern: two layers for depth.
+   Pure-black base + screen blending = only the lines add light, on top of the gradients.
+   Scroll + mouse move them via `transform` (main.js); a slow idle drift uses `translate`. */
 .bg-art {
-  position: fixed; inset: -24px -24px -200px; z-index: -2; pointer-events: none;
-  mix-blend-mode: lighten; /* dark base drops out, only the contour lines sit over the gradients */
-  background: url("/assets/img/bg-contours.webp") 75% 0 / cover no-repeat;
-  opacity: 1; will-change: transform;
-  transition: transform .35s linear;
+  position: fixed; inset: -320px -160px -520px; z-index: -2; pointer-events: none;
+  mix-blend-mode: screen; opacity: .72;
+  background: url("/assets/img/bg-pattern.webp") center / cover no-repeat;
+  will-change: transform; transition: transform .25s linear;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .85) 55%, rgba(0, 0, 0, .6) 100%);
+          mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .85) 55%, rgba(0, 0, 0, .6) 100%);
+  animation: patternDrift 38s ease-in-out infinite alternate;
 }
-.bg-art::after {
-  /* keep the lower half calm so body text stays crisp */
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, transparent 0%, transparent 45%, rgba(14, 14, 16, .55) 100%);
+.bg-art-2 {
+  opacity: .26;
+  background-size: 210% auto; background-position: 35% 55%;
+  animation-duration: 52s; animation-direction: alternate-reverse;
+}
+@keyframes patternDrift {
+  0%   { translate: 0 0; }
+  50%  { translate: -36px 22px; }
+  100% { translate: 28px -18px; }
 }
 
 /* Background column lines */
@@ -276,7 +285,11 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .section-head { margin-bottom: clamp(2.75rem, 6vw, 4.5rem); }
 
 /* ---------- Projects (accordion) ---------- */
-.projects { border-bottom: 1px solid var(--line); }
+.projects {
+  padding: 0 clamp(1rem, 2.5vw, 2rem); border: 1px solid var(--line); border-radius: var(--radius);
+  background: rgba(16, 16, 19, .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.projects > .project:first-child { border-top: 0; }
 .project { border-top: 1px solid var(--line); transition: opacity .4s var(--ease); }
 .project-head { font: inherit; }
 .project-toggle {
@@ -372,7 +385,12 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .role-edu .role-title { font-size: clamp(1.15rem, 2vw, 1.4rem); }
 
 /* ---------- Skills ---------- */
-.skills { border-top: 1px solid var(--line); }
+.skills {
+  /* frosted panel: softens the background pattern right behind dense text */
+  padding: .25rem clamp(1rem, 2.5vw, 2rem); border: 1px solid var(--line); border-radius: var(--radius);
+  background: rgba(16, 16, 19, .62); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.skill:last-child { border-bottom: 0; }
 .skill {
   display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 1rem 2rem;
   padding: 1.4rem 0; border-bottom: 1px solid var(--line);
@@ -707,3 +725,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
   .js .w > span, .js .status, .js .hero-lede, .js .hero-actions, .js .spec, .js .reveal { opacity: 1; transform: none; }
 }
+
+/* Long-form reading: calmer background on article pages */
+.is-article .bg-art { opacity: .38; }
+.is-article .bg-art-2 { opacity: .14; }
