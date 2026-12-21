@@ -34,3 +34,6 @@ Resume (PDF): https://sreeragkp.com/assets/Sreerag_KP_Resume.pdf
 TypeScript, JavaScript, Python, React, Next.js, React Native, Angular, Node.js, Express.js,
 GraphQL, REST, PostgreSQL, MySQL, MongoDB, Redis, Kafka, AWS, GCP, Docker, Firebase,
 Jest, React Testing Library, Playwright, GitHub Actions, GitLab CI, OAuth 2.0, JWT, Auth0.
+
+## Blog
+Technical articles: https://sreeragkp.com/blog

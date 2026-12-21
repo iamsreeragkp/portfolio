@@ -74,7 +74,11 @@
   const header = $(".site-header");
   const bar = $("#progress");
   const navLinks = $$(".nav a");
-  const sections = navLinks.map((a) => $(a.getAttribute("href")));
+  const sections = navLinks.map((a) => {
+    const href = a.getAttribute("href");
+    const id = a.dataset.section || (href.startsWith("#") ? href.slice(1) : "");
+    return id ? document.getElementById(id) : null;
+  });
   const spyLinks = $$("[data-spy]");
   const roles = spyLinks.map((a) => document.getElementById(a.dataset.spy));
 
@@ -84,12 +88,12 @@
     const y = window.scrollY;
     const vh = window.innerHeight;
     const max = document.documentElement.scrollHeight - vh;
-    header.classList.toggle("is-scrolled", y > 8);
-    bar.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
+    header?.classList.toggle("is-scrolled", y > 8);
+    if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
 
     let current = -1;
     sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top < vh * 0.45) current = i; });
-    navLinks.forEach((a, i) => a.classList.toggle("is-active", i === current));
+    if (sections.some(Boolean)) navLinks.forEach((a, i) => a.classList.toggle("is-active", i === current));
 
     let role = 0;
     roles.forEach((r, i) => { if (r && r.getBoundingClientRect().top < vh * 0.5) role = i; });
@@ -116,19 +120,20 @@
   /* ---------- Mobile nav ---------- */
   const toggle = $("#navToggle");
   const nav = $("#nav");
-  const toggleText = $(".nav-toggle-text", toggle);
   const setNav = (open) => {
     toggle.setAttribute("aria-expanded", String(open));
     nav.classList.toggle("is-open", open);
     document.body.classList.toggle("nav-open", open);
-    toggleText.textContent = open ? "Close" : "Menu";
+    $(".nav-toggle-text", toggle).textContent = open ? "Close" : "Menu";
   };
-  toggle.addEventListener("click", () => setNav(toggle.getAttribute("aria-expanded") !== "true"));
-  nav.addEventListener("click", (e) => { if (e.target.closest("a")) setNav(false); });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && nav.classList.contains("is-open")) { setNav(false); toggle.focus(); }
-  });
-  window.matchMedia("(min-width: 761px)").addEventListener("change", (m) => { if (m.matches) setNav(false); });
+  if (toggle && nav) {
+    toggle.addEventListener("click", () => setNav(toggle.getAttribute("aria-expanded") !== "true"));
+    nav.addEventListener("click", (e) => { if (e.target.closest("a")) setNav(false); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && nav.classList.contains("is-open")) { setNav(false); toggle.focus(); }
+    });
+    window.matchMedia("(min-width: 761px)").addEventListener("change", (m) => { if (m.matches) setNav(false); });
+  }
 
   /* ---------- Custom cursor ---------- */
   const cursor = $(".cursor");
@@ -167,6 +172,56 @@
     clearTimeout(timer);
     timer = setTimeout(() => { toast.classList.remove("is-on"); copyBtn.classList.remove("is-done"); }, 2400);
   });
+
+  /* ---------- Articles: reading time, contents, copyable code ---------- */
+  const prose = $(".prose");
+  if (prose) {
+    const words = prose.textContent.trim().split(/\s+/).length;
+    $$("[data-read-time]").forEach((el) => (el.textContent = `${Math.max(1, Math.round(words / 220))} min read`));
+
+    const toc = $("#toc");
+    const heads = $$("h2", prose);
+    if (toc && heads.length >= 2) {
+      const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      const list = document.createElement("ol");
+      heads.forEach((h) => {
+        if (!h.id) h.id = slug(h.textContent);
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = `#${h.id}`;
+        a.textContent = h.textContent;
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+      toc.appendChild(list);
+      toc.hidden = false;
+      const tocLinks = $$("a", toc);
+      const spyToc = () => {
+        let cur = 0;
+        heads.forEach((h, i) => { if (h.getBoundingClientRect().top < window.innerHeight * 0.3) cur = i; });
+        tocLinks.forEach((a, i) => a.classList.toggle("is-active", i === cur));
+      };
+      window.addEventListener("scroll", spyToc, { passive: true });
+      spyToc();
+    }
+
+    $$("pre", prose).forEach((pre) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "code-copy";
+      btn.textContent = "Copy";
+      btn.setAttribute("aria-label", "Copy code");
+      btn.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText((pre.querySelector("code") || pre).innerText); btn.textContent = "Copied"; }
+        catch { btn.textContent = "Press Ctrl+C"; }
+        setTimeout(() => (btn.textContent = "Copy"), 1800);
+      });
+      const wrap = document.createElement("div");
+      wrap.className = "code-block";
+      pre.replaceWith(wrap);
+      wrap.append(pre, btn);
+    });
+  }
 
   /* ---------- Footer year ---------- */
   const year = $("#year");
