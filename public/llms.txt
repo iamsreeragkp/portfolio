@@ -37,3 +37,4 @@ Jest, React Testing Library, Playwright, GitHub Actions, GitLab CI, OAuth 2.0, J
 
 ## Blog
 Technical articles: https://sreeragkp.com/blog
+- What’s blocking the release? Building an agentic ticket chatbot for Discord and Slack (21 Dec 2026): https://sreeragkp.com/blog/agentic-ticket-chatbot
