@@ -12,7 +12,7 @@
   --line-2: #36363D;
   --text: #ECECEE;
   --text-2: #B3B3BA;
-  --muted: #8A8A93;
+  --muted: #9E9EA7;
   --accent: #C6F432;
 
   --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -63,19 +63,19 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .blob { position: absolute; border-radius: 50%; will-change: transform; }
 .blob-1 {
   width: 70vmax; height: 70vmax; top: -22vmax; right: -16vmax;
-  background: radial-gradient(closest-side, rgba(205, 210, 225, .2), rgba(205, 210, 225, .08) 50%, rgba(205, 210, 225, 0));
+  background: radial-gradient(closest-side, rgba(205, 210, 225, .27), rgba(205, 210, 225, .1) 50%, rgba(205, 210, 225, 0));
 }
 .blob-2 {
   width: 66vmax; height: 66vmax; bottom: -24vmax; left: -20vmax;
-  background: radial-gradient(closest-side, rgba(96, 114, 150, .3), rgba(96, 114, 150, .1) 50%, rgba(96, 114, 150, 0));
+  background: radial-gradient(closest-side, rgba(96, 114, 150, .36), rgba(96, 114, 150, .14) 50%, rgba(96, 114, 150, 0));
 }
 .blob-3 {
   width: 50vmax; height: 50vmax; top: 22%; left: 28%;
-  background: radial-gradient(closest-side, rgba(165, 170, 186, .13), rgba(165, 170, 186, 0));
+  background: radial-gradient(closest-side, rgba(165, 170, 186, .17), rgba(165, 170, 186, 0));
 }
 .blob-4 {
   width: 42vmax; height: 42vmax; top: 48%; right: -12vmax;
-  background: radial-gradient(closest-side, rgba(198, 244, 50, .085), rgba(198, 244, 50, .025) 50%, rgba(198, 244, 50, 0));
+  background: radial-gradient(closest-side, rgba(198, 244, 50, .13), rgba(198, 244, 50, .04) 50%, rgba(198, 244, 50, 0));
 }
 
 /* AI-generated contour texture, fixed behind everything */
@@ -211,6 +211,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 
 /* ---------- Hero ---------- */
 .hero { padding: clamp(3.5rem, 9vw, 8rem) 0 clamp(4.5rem, 9vw, 8rem); }
+.hero-main { container-type: inline-size; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 3rem 5rem; align-items: end; }
 .status {
   display: inline-flex; align-items: center; gap: .6rem; padding: .45rem .9rem .45rem .75rem;
@@ -226,7 +227,9 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 
 .hero-name {
   margin-top: 1.75rem;
-  font-weight: 600; font-size: clamp(3.6rem, 12vw, 10rem); line-height: .88; letter-spacing: -.065em;
+  font-weight: 600; line-height: .88; letter-spacing: -.065em; white-space: nowrap;
+  font-size: clamp(2.8rem, 8vw, 8rem);              /* fallback for browsers without container units */
+  font-size: clamp(2.6rem, 18.5cqi, 8.5rem);         /* sized to its column so "Sreerag KP" stays on one line */
 }
 .hero-role {
   margin-top: .35rem;
@@ -489,7 +492,6 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   .nav.is-open a:nth-child(4) { animation-delay: .15s; }
   body.nav-open { overflow: hidden; }
 
-  .hero-name { font-size: clamp(3.2rem, 17vw, 6rem); }
   .project-toggle { grid-template-columns: 2.25rem minmax(0, 1fr) 40px; gap: .9rem; }
   .project-tags { display: none; }
   .project-plus { width: 40px; height: 40px; }
