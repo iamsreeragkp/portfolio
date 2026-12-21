@@ -4,8 +4,8 @@
   "description": "Portfolio of Sreerag KP, Senior Full Stack Engineer (TypeScript, React, Node.js, PostgreSQL).",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F6F5F2",
-  "theme_color": "#F6F5F2",
+  "background_color": "#0E0E10",
+  "theme_color": "#0E0E10",
   "icons": [
     { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
   ]

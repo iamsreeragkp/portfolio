@@ -3,54 +3,21 @@
   const doc = document.documentElement;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
-  /* Hero: split the name into letters for a staggered slide-up */
-  let i = 0;
-  document.querySelectorAll("[data-split]").forEach((line) => {
-    [...line.childNodes].forEach((node) => {
-      if (node.nodeType !== Node.TEXT_NODE) {
-        node.classList.add("ch");
-        node.style.setProperty("--i", i++);
-        return;
-      }
-      const frag = document.createDocumentFragment();
-      [...node.textContent].forEach((c) => {
-        const s = document.createElement("span");
-        s.className = "ch";
-        s.textContent = c;
-        s.style.setProperty("--i", i++);
-        frag.appendChild(s);
-      });
-      node.replaceWith(frag);
-    });
-  });
-  // The visible name stays readable to screen readers via the h1's text; letters are plain spans.
+  /* ---------- Hero load: staggered word reveal ---------- */
+  $$(".hero .w > span").forEach((el, i) => el.style.setProperty("--d", `${0.1 + i * 0.08}s`));
   requestAnimationFrame(() => requestAnimationFrame(() => doc.classList.add("is-loaded")));
 
-  /* Scroll reveals + heading wipes */
-  const revealTargets = document.querySelectorAll(".reveal, .wipe");
-  if ("IntersectionObserver" in window && !reduced) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        e.target.classList.add("is-in");
-        io.unobserve(e.target);
-      });
-    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.1 });
-    revealTargets.forEach((el) => io.observe(el));
-  } else {
-    revealTargets.forEach((el) => el.classList.add("is-in"));
-  }
-
-  /* Count-up on the hero facts */
-  const counters = document.querySelectorAll("[data-count]");
+  /* ---------- Count-up in the spec card ---------- */
   if (!reduced) {
-    counters.forEach((el) => {
+    $$("[data-count]").forEach((el) => {
       const end = +el.dataset.count;
+      const start = performance.now() + 700;
       el.textContent = "0";
-      const start = performance.now() + 1100;
       const tick = (now) => {
-        const t = Math.min(Math.max((now - start) / 1100, 0), 1);
+        const t = Math.min(Math.max((now - start) / 1000, 0), 1);
         el.textContent = Math.round(end * (1 - Math.pow(1 - t, 3)));
         if (t < 1) requestAnimationFrame(tick);
       };
@@ -58,82 +25,150 @@
     });
   }
 
-  /* Header border, active nav link, timeline progress */
-  const header = document.querySelector(".site-header");
-  const timeline = document.getElementById("timeline");
-  const fill = document.getElementById("timelineFill");
-  const roles = timeline ? [...timeline.querySelectorAll(".role")] : [];
-  const navLinks = [...document.querySelectorAll(".nav a")];
-  const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href")));
+  /* ---------- Text scramble for section labels ---------- */
+  const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#*+";
+  const scramble = (el) => {
+    const final = el.dataset.text;
+    let frame = 0;
+    const total = 22;
+    const run = () => {
+      const progress = frame / total;
+      el.textContent = [...final].map((ch, i) => {
+        if (ch === " " || ch === "—") return ch;
+        return i / final.length < progress ? ch : glyphs[(Math.random() * glyphs.length) | 0];
+      }).join("");
+      if (frame++ < total) requestAnimationFrame(run);
+      else el.textContent = final;
+    };
+    run();
+  };
+  const labels = $$("[data-scramble]");
+  labels.forEach((el) => { el.dataset.text = el.textContent; });
+
+  /* ---------- Scroll reveals ---------- */
+  const revealEls = $$(".reveal");
+  if ("IntersectionObserver" in window && !reduced) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        if (el.hasAttribute("data-scramble")) scramble(el);
+        else el.classList.add("is-in");
+        io.unobserve(el);
+      });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.08 });
+    revealEls.forEach((el) => io.observe(el));
+    labels.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("is-in"));
+  }
+
+  /* ---------- Live Bengaluru clock ---------- */
+  const clocks = [$("#clock"), $("#clock2")].filter(Boolean);
+  const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kolkata" });
+  const updateClock = () => { const t = fmt.format(new Date()); clocks.forEach((c) => (c.textContent = t)); };
+  updateClock();
+  setInterval(updateClock, 15000);
+
+  /* ---------- Scroll-linked: header, progress, nav + experience spy ---------- */
+  const header = $(".site-header");
+  const bar = $("#progress");
+  const navLinks = $$(".nav a");
+  const sections = navLinks.map((a) => $(a.getAttribute("href")));
+  const spyLinks = $$("[data-spy]");
+  const roles = spyLinks.map((a) => document.getElementById(a.dataset.spy));
 
   let ticking = false;
   const onScroll = () => {
     ticking = false;
     const y = window.scrollY;
     const vh = window.innerHeight;
+    const max = document.documentElement.scrollHeight - vh;
     header.classList.toggle("is-scrolled", y > 8);
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
 
     let current = -1;
-    sections.forEach((s, idx) => { if (s && s.getBoundingClientRect().top < vh * 0.4) current = idx; });
-    navLinks.forEach((a, idx) => a.classList.toggle("is-active", idx === current));
+    sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top < vh * 0.45) current = i; });
+    navLinks.forEach((a, i) => a.classList.toggle("is-active", i === current));
 
-    if (timeline) {
-      const r = timeline.getBoundingClientRect();
-      const marker = vh * 0.6;
-      const p = Math.min(Math.max((marker - r.top) / r.height, 0), 1);
-      if (!reduced) fill.style.transform = `scaleY(${p})`;
-      roles.forEach((role) => {
-        role.classList.toggle("is-lit", reduced || role.getBoundingClientRect().top + 12 < marker);
-      });
-    }
+    let role = 0;
+    roles.forEach((r, i) => { if (r && r.getBoundingClientRect().top < vh * 0.5) role = i; });
+    spyLinks.forEach((a, i) => a.classList.toggle("is-active", i === role));
+    roles.forEach((r, i) => r && r.classList.toggle("is-current", i === role));
   };
   const requestTick = () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } };
   window.addEventListener("scroll", requestTick, { passive: true });
   window.addEventListener("resize", requestTick);
-  if (reduced && fill) fill.style.transform = "scaleY(1)";
   onScroll();
 
-  /* Mobile nav */
-  const toggle = document.getElementById("navToggle");
-  const nav = document.getElementById("nav");
+  /* ---------- Project accordion ---------- */
+  $$(".project-toggle").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const item = btn.closest(".project");
+      const open = !item.classList.contains("is-open");
+      item.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+      btn.dataset.cursor = open ? "Close" : "Open";
+      if (cursorLabel && cursor.classList.contains("is-active")) cursorLabel.textContent = btn.dataset.cursor;
+    });
+  });
+
+  /* ---------- Mobile nav ---------- */
+  const toggle = $("#navToggle");
+  const nav = $("#nav");
+  const toggleText = $(".nav-toggle-text", toggle);
   const setNav = (open) => {
     toggle.setAttribute("aria-expanded", String(open));
     nav.classList.toggle("is-open", open);
+    document.body.classList.toggle("nav-open", open);
+    toggleText.textContent = open ? "Close" : "Menu";
   };
   toggle.addEventListener("click", () => setNav(toggle.getAttribute("aria-expanded") !== "true"));
   nav.addEventListener("click", (e) => { if (e.target.closest("a")) setNav(false); });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && nav.classList.contains("is-open")) { setNav(false); toggle.focus(); }
   });
+  window.matchMedia("(min-width: 761px)").addEventListener("change", (m) => { if (m.matches) setNav(false); });
 
-  /* Magnetic buttons (mouse only) */
-  if (finePointer && !reduced) {
-    document.querySelectorAll(".magnetic").forEach((btn) => {
-      btn.addEventListener("pointermove", (e) => {
-        const r = btn.getBoundingClientRect();
-        const x = (e.clientX - r.left - r.width / 2) * 0.25;
-        const y = (e.clientY - r.top - r.height / 2) * 0.35;
-        btn.style.transform = `translate(${x}px, ${y}px)`;
-      });
-      btn.addEventListener("pointerleave", () => { btn.style.transform = ""; });
+  /* ---------- Custom cursor ---------- */
+  const cursor = $(".cursor");
+  const cursorLabel = $("#cursorLabel");
+  if (finePointer && !reduced && cursor) {
+    doc.classList.add("has-cursor");
+    const ring = $(".cursor-ring", cursor);
+    let x = -100, y = -100, cx = -100, cy = -100;
+    window.addEventListener("pointermove", (e) => { x = e.clientX; y = e.clientY; cursor.classList.remove("is-hidden"); }, { passive: true });
+    document.addEventListener("pointerleave", () => cursor.classList.add("is-hidden"));
+    const loop = () => {
+      cx += (x - cx) * 0.2;
+      cy += (y - cy) * 0.2;
+      ring.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+      requestAnimationFrame(loop);
+    };
+    loop();
+    document.addEventListener("pointerover", (e) => {
+      const t = e.target.closest("[data-cursor]");
+      cursor.classList.toggle("is-active", !!t);
+      if (t) cursorLabel.textContent = t.dataset.cursor;
     });
   }
 
-  /* Copy email */
-  const copyBtn = document.getElementById("copyEmail");
-  const toast = document.getElementById("toast");
-  let toastTimer;
+  /* ---------- Copy email ---------- */
+  const copyBtn = $("#copyEmail");
+  const toast = $("#toast");
+  let timer;
   copyBtn?.addEventListener("click", async () => {
     const email = copyBtn.dataset.email;
-    let msg = "Email copied to clipboard";
+    let msg = "Copied to clipboard";
     try { await navigator.clipboard.writeText(email); } catch { msg = email; }
     toast.textContent = msg;
     toast.classList.add("is-on");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove("is-on"), 2400);
+    copyBtn.classList.add("is-done");
+    clearTimeout(timer);
+    timer = setTimeout(() => { toast.classList.remove("is-on"); copyBtn.classList.remove("is-done"); }, 2400);
   });
 
-  /* Footer year */
-  const year = document.getElementById("year");
+  /* ---------- Footer year ---------- */
+  const year = $("#year");
   if (year) year.textContent = new Date().getFullYear();
 })();
