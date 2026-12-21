@@ -2,7 +2,7 @@
 
 > Senior Full Stack Engineer with nearly 8 years of experience building secure,
 > scalable SaaS platforms in TypeScript, React, Next.js, Node.js/Express and PostgreSQL.
-> Based in Bengaluru, India. Open to remote.
+> Based in Kerala, India. Open to remote.
 
 Canonical site: https://sreeragkp.com/
 Resume (PDF): https://sreeragkp.com/assets/Sreerag_KP_Resume.pdf
