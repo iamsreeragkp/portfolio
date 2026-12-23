@@ -24,12 +24,12 @@ Add this block at the **top** of the `<ol class="posts">` list in **both** files
 
 ```html
 <li class="post-item reveal">
-  <a class="post-link" href="/blog/SLUG" data-cursor="Read">
+  <a class="post-link" href="/blog/SLUG">
     <time class="post-date" datetime="2027-01-15">15 Jan 2027</time>
-    <span class="post-title">Article title</span>
-    <span class="post-arrow" aria-hidden="true">→</span>
-    <span class="post-summary">One-sentence summary.</span>
-    <ul class="post-meta"><li>React Native</li><li>Sync</li></ul>
+    <span>
+      <span class="post-title">Article title</span>
+      <span class="post-summary">One-sentence summary.</span>
+    </span>
   </a>
 </li>
 ```

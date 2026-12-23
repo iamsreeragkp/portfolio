@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-phase="page">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,8 +7,8 @@
   <meta name="description" content="Technical articles by Sreerag KP on full stack engineering: TypeScript, React, Node.js, databases, architecture and the things I build.">
   <meta name="author" content="Sreerag KP">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0E0E10">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#fff3e2">
+  <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://sreeragkp.com/blog">
 
   <meta property="og:type" content="website">
@@ -26,75 +26,58 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:ital,wght@0,400..700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=8">
+  <script>
+    (function (d) {
+      d.classList.add('js');
+      try { if (localStorage.getItem('theme') === 'dark') d.classList.add('dark-mode'); } catch (e) {}
+    })(document.documentElement);
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
-  <div class="cursor" aria-hidden="true"><span class="cursor-ring"><span class="cursor-label" id="cursorLabel"></span></span></div>
-  <div class="bg-gradient" aria-hidden="true"><span class="blob blob-1"></span><span class="blob blob-2"></span><span class="blob blob-3"></span><span class="blob blob-4"></span></div>
-  <div class="bg-art bg-art-2" id="bgArt2" aria-hidden="true"></div>
-  <div class="bg-art" id="bgArt" aria-hidden="true"></div>
-  <div class="grid-lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
-  <header class="site-header" id="top">
-    <div class="wrap header-inner">
-      <a href="/" class="logo" aria-label="Sreerag KP, home">
-        <span class="logo-mark" aria-hidden="true">SK</span>
-        <span class="logo-text">Sreerag KP</span>
-      </a>
-      <nav class="nav" id="nav" aria-label="Primary">
-        <a href="/#work"><span class="nav-num">01</span>Work</a>
-        <a href="/#experience"><span class="nav-num">02</span>Experience</a>
-        <a href="/#skills"><span class="nav-num">03</span>Skills</a>
-        <a href="/blog" aria-current="page"><span class="nav-num">04</span>Blog</a>
-        <a href="/#contact"><span class="nav-num">05</span>Contact</a>
-      </nav>
-      <a class="header-resume" href="/assets/Sreerag_KP_Resume.pdf" download="Sreerag_KP_Resume.pdf" data-cursor="PDF">Resume <span aria-hidden="true">↓</span></a>
-      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav">
-        <span class="nav-toggle-text">Menu</span>
-      </button>
-    </div>
-  </header>
+  <div class="card" id="top">
+      <header class="site-header">
+        <a href="/" class="logo" aria-label="Sreerag KP, home">Sreerag KP<i aria-hidden="true"></i></a>
+        <nav class="nav" id="nav" aria-label="Primary">
+          <a class="link" href="/#work">Projects</a>
+          <a class="link" href="/#experience">Experience</a>
+          <a class="link" href="/blog" aria-current="page">Blog</a>
+          <a class="link" href="/#contact">Contact</a>
+        </nav>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Dark mode"><svg class="icon icon-sun" aria-hidden="true"><use href="/assets/img/icons.svg#sun"/></svg><svg class="icon icon-moon" aria-hidden="true"><use href="/assets/img/icons.svg#moon"/></svg></button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bars"/></svg></button>
+      </header>
 
-  <main id="main">
-    <section class="page-hero" aria-labelledby="blog-title">
-      <div class="wrap">
-        <p class="label" data-scramble>Blog</p>
-        <h1 class="page-title reveal" id="blog-title">Technical <em>notes</em></h1>
-        <p class="page-lede reveal">Articles on full stack engineering — TypeScript, React, Node.js, databases, architecture, and lessons from the things I build.</p>
-      </div>
-    </section>
+      <main id="main">
+        <header class="page-head">
+          <h1 class="title">Notes from the things I build</h1>
+          <p class="page-lede">Articles on full stack engineering: TypeScript, React, Node.js, databases, architecture, and lessons learned along the way.</p>
+        </header>
 
-    <section class="page-list" aria-label="All articles">
-      <div class="wrap">
         <!-- ALL POSTS, newest first. Copy one <li class="post-item"> per post (see BLOG.md). -->
         <ol class="posts">
           <li class="post-item reveal">
-            <a class="post-link" href="/blog/agentic-ticket-chatbot" data-cursor="Read">
+            <a class="post-link" href="/blog/agentic-ticket-chatbot">
               <time class="post-date" datetime="2026-12-21">21 Dec 2026</time>
-              <span class="post-title">What’s blocking the release? Building an agentic ticket chatbot for Discord and Slack</span>
-              <span class="post-arrow" aria-hidden="true">→</span>
-              <span class="post-summary">A chatbot that reads, creates and updates tickets from plain English inside Discord and Slack — and why the guardrails around the model matter most.</span>
-              <ul class="post-meta"><li>AI agents</li><li>Chatbots</li><li>Discord</li><li>Slack</li></ul>
+              <span>
+                <span class="post-title">What’s blocking the release? Building an agentic ticket chatbot for Discord and Slack</span>
+                <span class="post-summary">A chatbot that reads, creates and updates tickets from plain English inside Discord and Slack — and why the guardrails around the model matter most.</span>
+              </span>
             </a>
           </li>
-          <li class="posts-empty"><strong>First articles coming soon.</strong>Notes on full stack engineering, architecture and the things I build.</li>
+          <li class="posts-empty">First articles coming soon.</li>
         </ol>
-      </div>
-    </section>
-  </main>
+      </main>
+  </div>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <small>© <span id="year">2026</span> Sreerag KP</small>
-      <small class="footer-mid">Kerala, India · <span id="clock2">--:--</span> IST</small>
-      <a href="#top" data-cursor="Top">Back to top <span aria-hidden="true">↑</span></a>
-    </div>
+    <p>© <span id="year">2026</span> Sreerag KP</p>
+    <a class="link" href="#top">Back to top</a>
   </footer>
 
-  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/main.js?v=8" defer></script>
 </body>
 </html>

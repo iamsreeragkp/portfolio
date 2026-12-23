@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 240"><rect width="464" height="240" fill="#f3cdb5"/><rect x="72" y="34" width="248" height="172" rx="10" fill="#2a1038"/>
+<rect x="84" y="46" width="110" height="122" rx="5" fill="#0f6b66"/><path d="M99 168c0-28 16-42 40-42s40 14 40 42z" fill="#2a1038"/><circle cx="139" cy="98" r="22" fill="#a8674a"/><path d="M117 98c-2-32 46-32 44 0-6-12-34-14-44 0z" fill="#1b1919"/>
+<rect x="200" y="46" width="108" height="122" rx="5" fill="#ffc25c"/><path d="M214 168c0-28 16-42 40-42s40 14 40 42z" fill="#fff4e8"/><path d="M228 118c-6-52 58-52 52 0z" fill="#5a2f22"/><circle cx="254" cy="100" r="20" fill="#d99a76"/>
+<circle cx="172" cy="187" r="10" fill="#fff4e8"/><circle cx="198" cy="187" r="10" fill="#ff5230"/><circle cx="224" cy="187" r="10" fill="#fff4e8"/>
+<path d="M300 84h110a8 8 0 0 1 8 8v44a8 8 0 0 1-8 8h-80l-16 14v-14h-14z" fill="#fff"/><path d="M318 106h80M318 122h52" stroke="#f3cdb5" stroke-width="7"/><path d="M392 206c-34-22-24-46-10-44 6 1 9 5 10 9 1-4 4-8 10-9 14-2 24 22-10 44z" fill="#ff5230"/></svg>
