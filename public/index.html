@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-phase="dawn">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,8 +7,8 @@
   <meta name="description" content="Sreerag KP, Senior Full Stack Engineer based in Kerala, India. Nearly 8 years building secure, scalable SaaS with TypeScript, React, Node.js and PostgreSQL.">
   <meta name="author" content="Sreerag KP">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0E0E10">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#f7a98b">
+  <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://sreeragkp.com/">
 
   <!-- Open Graph -->
@@ -34,8 +34,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:ital,wght@0,400..700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=8">
 
   <script type="application/ld+json">
   {
@@ -56,212 +56,127 @@
     "knowsAbout": ["TypeScript", "React", "Next.js", "React Native", "Node.js", "Express.js", "PostgreSQL", "GraphQL", "MongoDB", "Redis", "Kafka", "AWS Lambda", "Event-Driven Architecture", "Offline-first sync"]
   }
   </script>
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    (function (d) {
+      d.classList.add('js');
+      try { if (localStorage.getItem('theme') === 'dark') d.classList.add('dark-mode'); } catch (e) {}
+    })(document.documentElement);
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
-  <div class="cursor" aria-hidden="true"><span class="cursor-ring"><span class="cursor-label" id="cursorLabel"></span></span></div>
-  <div class="bg-gradient" aria-hidden="true"><span class="blob blob-1"></span><span class="blob blob-2"></span><span class="blob blob-3"></span><span class="blob blob-4"></span></div>
-  <div class="bg-art bg-art-2" id="bgArt2" aria-hidden="true"></div>
-  <div class="bg-art" id="bgArt" aria-hidden="true"></div>
-  <div class="grid-lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
-  <header class="site-header" id="top">
-    <div class="wrap header-inner">
-      <a href="#top" class="logo" aria-label="Sreerag KP, back to top">
-        <span class="logo-mark" aria-hidden="true">SK</span>
-        <span class="logo-text">Sreerag KP</span>
-      </a>
-      <nav class="nav" id="nav" aria-label="Primary">
-        <a href="#work"><span class="nav-num">01</span>Work</a>
-        <a href="#experience"><span class="nav-num">02</span>Experience</a>
-        <a href="#skills"><span class="nav-num">03</span>Skills</a>
-        <a href="/blog" data-section="writing"><span class="nav-num">04</span>Blog</a>
-        <a href="#contact"><span class="nav-num">05</span>Contact</a>
-      </nav>
-      <a class="header-resume" href="/assets/Sreerag_KP_Resume.pdf" download="Sreerag_KP_Resume.pdf" data-cursor="PDF">Resume <span aria-hidden="true">↓</span></a>
-      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav">
-        <span class="nav-toggle-text">Menu</span>
-      </button>
-    </div>
-  </header>
+  <canvas id="scene-canvas" aria-hidden="true"></canvas>
 
-  <main id="main">
-    <!-- HERO -->
-    <section class="hero" aria-labelledby="hero-name">
-      <div class="wrap hero-grid">
-        <div class="hero-main">
-          <p class="status"><span class="status-dot" aria-hidden="true"></span>Open to remote roles &amp; consulting</p>
-          <h1 class="hero-name" id="hero-name">
-            <span class="w"><span>Sreerag</span></span> <span class="w"><span>KP</span></span>
-          </h1>
-          <p class="hero-role">
-            <span class="w"><span><em>Senior</em></span></span> <span class="w"><span><em>full&nbsp;stack</em></span></span> <span class="w"><span><em>engineer</em></span></span>
-          </p>
-          <p class="hero-lede">I design and build secure, scalable SaaS platforms with TypeScript, React, Node.js and PostgreSQL — from API and schema design to offline-first apps, and the teams that ship them.</p>
-          <div class="hero-actions">
-            <a class="pill pill-solid" href="mailto:srrgkp65@gmail.com" data-cursor="Write">
-              <span class="pill-text">Email me</span>
-              <span class="pill-icon" aria-hidden="true"><i>→</i><i>→</i></span>
-            </a>
-            <a class="pill" href="/assets/Sreerag_KP_Resume.pdf" download="Sreerag_KP_Resume.pdf" data-cursor="PDF">
-              <span class="pill-text">Download resume</span>
-              <span class="pill-icon" aria-hidden="true"><i>↓</i><i>↓</i></span>
-            </a>
+  <div class="card" id="top">
+      <header class="site-header">
+        <a href="/" class="logo" aria-label="Sreerag KP, home">Sreerag KP<i aria-hidden="true"></i></a>
+        <nav class="nav" id="nav" aria-label="Primary">
+          <a class="link" href="#work">Projects</a>
+          <a class="link" href="#experience">Experience</a>
+          <a class="link" href="/blog">Blog</a>
+          <a class="link" href="#contact">Contact</a>
+        </nav>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Dark mode"><svg class="icon icon-sun" aria-hidden="true"><use href="/assets/img/icons.svg#sun"/></svg><svg class="icon icon-moon" aria-hidden="true"><use href="/assets/img/icons.svg#moon"/></svg></button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bars"/></svg></button>
+      </header>
+
+      <main id="main">
+        <!-- HERO -->
+        <section class="hero" data-time="dawn" aria-labelledby="hero-name">
+          <h1 class="hero-name" id="hero-name" data-text="Sreerag KP"><span class="sr-only">Sreerag KP</span><span aria-hidden="true"><span class="letter">S</span><span class="letter">r</span><span class="letter">e</span><span class="letter">e</span><span class="letter">r</span><span class="letter">a</span><span class="letter">g</span> <span class="letter">K</span><span class="letter">P</span></span><span id="waterline"></span></h1>
+          <div class="hero-copy">
+            <div class="hero-face"><img src="/assets/img/portrait.webp" alt="Sketched portrait of Sreerag KP, smiling, with glasses and a beard" width="288" height="360" fetchpriority="high"></div>
+            <div class="hero-text">
+              <p class="hero-role">Senior full stack engineer</p>
+              <p class="hero-message">I design and build secure, scalable SaaS platforms with TypeScript, React, Node.js and PostgreSQL, from API and schema design to offline-first apps, and the teams that ship them.</p>
+              <p class="hero-place">Kerala, India, <span id="clock">--:--</span> local time</p>
+            </div>
+            <div class="actions">
+              <a class="btn btn-solid" href="mailto:srrgkp65@gmail.com">Email me</a>
+              <a class="btn" href="/assets/Sreerag_KP_Resume.pdf" download="Sreerag_KP_Resume.pdf">Download resume</a>
+            </div>
           </div>
-        </div>
+        </section>
 
-        <aside class="spec" aria-label="At a glance">
-          <div class="spec-head">
-            <span>At a glance</span>
-            <span class="clock"><span id="clock">--:--</span> IST</span>
+        <!-- WHAT I DO (pinned and scrubbed on large screens, see main.js) -->
+        <section class="section services" id="skills" data-time="noon" aria-labelledby="skills-title">
+          <h2 class="title" id="skills-title">I work on the whole system</h2>
+          <div class="services-grid">
+            <div class="diagram" aria-hidden="true">
+              <svg viewBox="0 0 520 400">
+                <path class="edge e2" pathLength="1" d="M134 77h30q18 0 18 18v45q0 18 18 18"/><path class="edge e2" pathLength="1" d="M134 237h30q18 0 18-18v-43q0-18 18-18"/><path class="edge e2" pathLength="1" d="M320 158h22q18 0 18-18V95q0-18 18-18h12"/><path class="edge e3" pathLength="1" d="M260 185v118"/><path class="edge e3" pathLength="1" d="M320 330h70"/><path class="edge e3" pathLength="1" d="M452 303V104"/>
+                <circle class="pulse p2" r="6"><animateMotion dur="2.20s" repeatCount="indefinite" path="M134 77h30q18 0 18 18v45q0 18 18 18"/></circle><circle class="pulse p2" r="6"><animateMotion dur="2.55s" repeatCount="indefinite" path="M134 237h30q18 0 18-18v-43q0-18 18-18"/></circle><circle class="pulse p2" r="6"><animateMotion dur="2.90s" repeatCount="indefinite" path="M320 158h22q18 0 18-18V95q0-18 18-18h12"/></circle><circle class="pulse p3" r="6"><animateMotion dur="3.25s" repeatCount="indefinite" path="M260 185v118"/></circle><circle class="pulse p3" r="6"><animateMotion dur="3.60s" repeatCount="indefinite" path="M320 330h70"/></circle><circle class="pulse p3" r="6"><animateMotion dur="3.95s" repeatCount="indefinite" path="M452 303V104"/></circle>
+                <g class="n1"><rect class="box" x="4" y="50" width="130" height="54" rx="12"/><text x="69" y="83">Mobile app</text></g><g class="n1"><rect class="box" x="4" y="210" width="130" height="54" rx="12"/><text x="69" y="243">Web app</text></g><g class="n2"><rect class="box core" x="200" y="131" width="120" height="54" rx="12"/><text x="260" y="164">API</text></g><g class="n2"><rect class="box" x="390" y="50" width="126" height="54" rx="12"/><text x="453" y="83">PostgreSQL</text></g><g class="n3"><rect class="box warm" x="200" y="303" width="120" height="54" rx="12"/><text x="260" y="336">Events</text></g><g class="n3"><rect class="box" x="390" y="303" width="126" height="54" rx="12"/><text x="453" y="336">AI worker</text></g>
+              </svg>
+            </div>
+            <div class="steps">
+              <div class="step-1"><h3>Apps people use</h3><p>React, Next.js and React Native, built from reusable, tested components and tuned for speed and accessibility.</p></div>
+              <div class="step-2"><h3>APIs and data</h3><p>Node.js, Express.js and GraphQL services in TypeScript, on well-designed PostgreSQL and MongoDB schemas with Redis caching.</p></div>
+              <div class="step-3"><h3>Events and AI</h3><p>Kafka and AWS Lambda for work that happens in the background, and LLM features with real guardrails.</p></div>
+            </div>
           </div>
-          <dl class="spec-list">
-            <div class="spec-row"><dt>Based in</dt><dd>Kerala, India</dd></div>
-            <div class="spec-row"><dt>Experience</dt><dd>Nearly <span class="count" data-count="8">8</span> years</dd></div>
-            <div class="spec-row"><dt>Leadership</dt><dd>Teams of up to <span class="count" data-count="6">6</span></dd></div>
-            <div class="spec-row"><dt>Delivered</dt><dd><span class="count" data-count="7">7</span>+ client projects</dd></div>
-            <div class="spec-row"><dt>Core stack</dt><dd>TypeScript · React · Node.js · PostgreSQL · MongoDB</dd></div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="section about" id="about" data-time="golden" aria-labelledby="about-title">
+          <h2 class="title reveal" id="about-title">Open to remote roles and consulting</h2>
+          <div class="about-text reveal">
+            <p>Right now I'm building an offline-capable in-flight retail platform at <strong>Forthcode Technologies</strong>.</p>
+            <p>Before that I delivered projects for global clients including Grab, SES and Robert Bosch, working directly with business leaders and designers. I also mentor developers and set code review and testing standards.</p>
+          </div>
+          <dl class="facts reveal">
+            <div><dt>years of experience</dt><dd class="about-n" data-count="8">8</dd></div>
+            <div><dt>client projects delivered</dt><dd data-count="7">7<span>+</span></dd></div>
+            <div><dt>people on the biggest team I led</dt><dd data-count="6">6</dd></div>
           </dl>
-          <div class="spec-links">
-            <a href="https://www.linkedin.com/in/sreerag-kp-skp/" target="_blank" rel="noopener noreferrer" data-cursor="Open">LinkedIn <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/iamsreeragkp" target="_blank" rel="noopener noreferrer" data-cursor="Open">GitHub <span aria-hidden="true">↗</span></a>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="section" id="work" aria-labelledby="work-title">
+          <h2 class="title reveal" id="work-title">Projects</h2>
+          <div class="works">
+            <!-- TODO: add public link / case study if available -->
+            <article class="work reveal">
+              <div class="work-art"><img src="/assets/img/work/ledger.svg?v=8" alt="" width="464" height="240" loading="lazy"></div>
+              <div><h3>AI-Driven Financial Ledger</h3><p class="work-tags">React · React Native · AWS Lambda · Kafka · Auth0</p><p>An event-driven system that makes tax management simpler for small-scale entrepreneurs. AWS Lambda functions read receipts with OCR and publish the data to Kafka; a ledger service consumes those events and builds the ledgers. Sign-in runs through Auth0 (OAuth 2.0), and the APIs validate Auth0-issued JWTs.</p></div>
+            </article>
+            <!-- TODO: add public link / case study if available -->
+            <article class="work reveal">
+              <div class="work-art"><img src="/assets/img/work/scouting.svg?v=8" alt="" width="464" height="240" loading="lazy"></div>
+              <div><h3>AI-Driven Sports Scouting</h3><p class="work-tags">React · React Native · Express.js</p><p>An offline-first app for scouts in the field. Speech-to-text and advanced data sync let them classify audio notes and turn them into reports. I led its development.</p></div>
+            </article>
+            <!-- TODO: add public link / case study if available -->
+            <article class="work reveal">
+              <div class="work-art"><img src="/assets/img/work/support.svg?v=8" alt="" width="464" height="240" loading="lazy"></div>
+              <div><h3>Mental Health Support</h3><p class="work-tags">React · React Native · Jitsi</p><p>A consultation app for psychologists: session booking, chat rooms and video calls. Video runs on a self-hosted Jitsi server, so sensitive sessions stay on infrastructure the team controls.</p></div>
+            </article>
+            <!-- TODO: add public link / case study if available -->
+            <article class="work reveal">
+              <div class="work-art"><img src="/assets/img/work/tenant.svg?v=8" alt="" width="464" height="240" loading="lazy"></div>
+              <div><h3>White-Labeled Tenant Management</h3><p class="work-tags">React · React Native</p><p>Ticket handling, facility booking and social features for residential communities — white-labeled and deployed as five separate applications.</p></div>
+            </article>
           </div>
-        </aside>
-      </div>
-    </section>
 
-    <!-- WORK -->
-    <section class="section" id="work" aria-labelledby="work-title">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="label" data-scramble>01 — Selected work</p>
-          <h2 class="section-title reveal" id="work-title">Things I've <em>built</em></h2>
-        </header>
-
-        <ol class="projects">
-          <!-- TODO: add public link / case study if available -->
-          <li class="project reveal is-open">
-            <h3 class="project-head">
-              <button class="project-toggle" type="button" aria-expanded="true" aria-controls="p1" data-cursor="Close">
-                <span class="project-num">01</span>
-                <span class="project-title">AI-Driven Financial Ledger</span>
-                <span class="project-tags">Lambda · Kafka · Auth0</span>
-                <span class="project-plus" aria-hidden="true"></span>
-              </button>
-            </h3>
-            <div class="project-body" id="p1">
-              <div class="project-inner">
-                <p>An event-driven system that makes tax management simpler for small-scale entrepreneurs. AWS Lambda functions read receipts with OCR and publish the data to Kafka; a ledger service consumes those events and builds the ledgers. Sign-in runs through Auth0 (OAuth 2.0), and the APIs validate Auth0-issued JWTs.</p>
-                <ul class="chips"><li>React</li><li>React Native</li><li>AWS Lambda</li><li>Kafka</li><li>Auth0</li></ul>
-              </div>
-            </div>
-          </li>
-          <!-- TODO: add public link / case study if available -->
-          <li class="project reveal">
-            <h3 class="project-head">
-              <button class="project-toggle" type="button" aria-expanded="false" aria-controls="p2" data-cursor="Open">
-                <span class="project-num">02</span>
-                <span class="project-title">AI-Driven Sports Scouting</span>
-                <span class="project-tags">Offline-first · Speech-to-text</span>
-                <span class="project-plus" aria-hidden="true"></span>
-              </button>
-            </h3>
-            <div class="project-body" id="p2">
-              <div class="project-inner">
-                <p>An offline-first app for scouts in the field. Speech-to-text and advanced data sync let them classify audio notes and turn them into reports. I led its development.</p>
-                <ul class="chips"><li>React</li><li>React Native</li><li>Express.js</li></ul>
-              </div>
-            </div>
-          </li>
-          <!-- TODO: add public link / case study if available -->
-          <li class="project reveal">
-            <h3 class="project-head">
-              <button class="project-toggle" type="button" aria-expanded="false" aria-controls="p3" data-cursor="Open">
-                <span class="project-num">03</span>
-                <span class="project-title">Mental Health Support</span>
-                <span class="project-tags">Booking · Chat · Video</span>
-                <span class="project-plus" aria-hidden="true"></span>
-              </button>
-            </h3>
-            <div class="project-body" id="p3">
-              <div class="project-inner">
-                <p>A consultation app for psychologists: session booking, chat rooms and video calls. Video runs on a self-hosted Jitsi server, so sensitive sessions stay on infrastructure the team controls.</p>
-                <ul class="chips"><li>React</li><li>React Native</li><li>Jitsi</li></ul>
-              </div>
-            </div>
-          </li>
-          <!-- TODO: add public link / case study if available -->
-          <li class="project reveal">
-            <h3 class="project-head">
-              <button class="project-toggle" type="button" aria-expanded="false" aria-controls="p4" data-cursor="Open">
-                <span class="project-num">04</span>
-                <span class="project-title">White-Labeled Tenant Management</span>
-                <span class="project-tags">Five white-labeled apps</span>
-                <span class="project-plus" aria-hidden="true"></span>
-              </button>
-            </h3>
-            <div class="project-body" id="p4">
-              <div class="project-inner">
-                <p>Ticket handling, facility booking and social features for residential communities — white-labeled and deployed as five separate applications.</p>
-                <ul class="chips"><li>React</li><li>React Native</li></ul>
-              </div>
-            </div>
-          </li>
-        </ol>
-
-        <div class="oss reveal">
-          <p class="oss-label">Open source</p>
-          <div class="oss-links">
-            <a href="https://github.com/iamsreeragkp/express-app-template" target="_blank" rel="noopener noreferrer" data-cursor="Repo">
-              <span class="oss-name">express-app-template</span>
-              <span class="oss-desc">TypeScript starter for Express.js services</span>
-              <span class="oss-arrow" aria-hidden="true">↗</span>
-            </a>
-            <a href="https://github.com/iamsreeragkp/react-native-otp-input" target="_blank" rel="noopener noreferrer" data-cursor="Repo">
-              <span class="oss-name">react-native-otp-input</span>
-              <span class="oss-desc">Reusable OTP input for React Native</span>
-              <span class="oss-arrow" aria-hidden="true">↗</span>
-            </a>
-            <a href="https://github.com/iamsreeragkp?tab=repositories" target="_blank" rel="noopener noreferrer" data-cursor="Open">
-              <span class="oss-name">All repositories</span>
-              <span class="oss-desc">github.com/iamsreeragkp</span>
-              <span class="oss-arrow" aria-hidden="true">↗</span>
-            </a>
+          <h3 class="title-sm sub reveal">Open source</h3>
+          <div class="oss reveal">
+            <a href="https://github.com/iamsreeragkp/express-app-template" target="_blank" rel="noopener noreferrer"><b>express-app-template</b><span>TypeScript starter for Express.js services</span><span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/iamsreeragkp/react-native-otp-input" target="_blank" rel="noopener noreferrer"><b>react-native-otp-input</b><span>Reusable OTP input for React Native</span><span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/iamsreeragkp?tab=repositories" target="_blank" rel="noopener noreferrer"><b>All repositories</b><span>github.com/iamsreeragkp</span><span aria-hidden="true">↗</span></a>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- EXPERIENCE -->
-    <section class="section section-raised" id="experience" aria-labelledby="exp-title">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="label" data-scramble>02 — Experience</p>
-          <h2 class="section-title reveal" id="exp-title">Where I've <em>worked</em></h2>
-        </header>
-
-        <div class="exp">
-          <nav class="exp-index" aria-label="Experience timeline">
-            <ol>
-              <li><a href="#role-forthcode" data-spy="role-forthcode"><span>Forthcode</span><span class="exp-yr">2025–Now</span></a></li>
-              <li><a href="#role-vonnue" data-spy="role-vonnue"><span>Vonnue</span><span class="exp-yr">2021–2025</span></a></li>
-              <li><a href="#role-freelance" data-spy="role-freelance"><span>Freelance</span><span class="exp-yr">2019–2021</span></a></li>
-              <li><a href="#role-edu" data-spy="role-edu"><span>NIT Calicut</span><span class="exp-yr">2018</span></a></li>
-            </ol>
-          </nav>
-
-          <div class="exp-roles">
+        <!-- EXPERIENCE -->
+        <section class="section" id="experience" data-time="dusk" aria-labelledby="exp-title">
+          <h2 class="title reveal" id="exp-title">Experience</h2>
+          <div class="roles">
+            <div class="roles-line" aria-hidden="true"><i></i></div>
             <article class="role reveal" id="role-forthcode">
-              <header class="role-head">
-                <div>
-                  <h3 class="role-title">Full Stack Developer</h3>
-                  <p class="role-company">Forthcode Technologies <span>· Bengaluru, Karnataka</span></p>
-                </div>
-                <p class="role-date"><time datetime="2025-10">Oct 2025</time> — Present</p>
-              </header>
-              <ul class="role-points">
+              <p class="role-date"><time datetime="2025-10">Oct 2025</time> — Present</p>
+              <div>
+                <h3>Full Stack Developer</h3>
+                <p class="role-company">Forthcode Technologies <span>· Bengaluru, Karnataka</span></p>
+                <ul>
                 <li>Built the React front end and Express.js/TypeScript APIs for an offline-capable in-flight retail platform.</li>
                 <li>Led an offline card-validation system that checks cards against a locally cached blacklist and syncs when connectivity returns — cutting failed card payments by <strong>~10%</strong>.</li>
                 <li>Led rule-based demand estimation from historical sales, helping airlines reduce in-flight inventory costs by <strong>~5%</strong>.</li>
@@ -269,17 +184,14 @@
                 <li>Rewrote MongoDB aggregation pipelines and added compound indexes, making report generation much faster and lighter on the database.</li>
                 <li>Mentored <strong>4 developers</strong> and set code review and testing standards; shipped <strong>3 releases</strong> on schedule with Product and Design.</li>
               </ul>
+              </div>
             </article>
-
             <article class="role reveal" id="role-vonnue">
-              <header class="role-head">
-                <div>
-                  <h3 class="role-title">Senior Software Developer, Team Lead</h3>
-                  <p class="role-company">Vonnue Innovations Pvt Ltd <span>· Sultan Bathery, Kerala</span></p>
-                </div>
-                <p class="role-date"><time datetime="2021-12">Dec 2021</time> — <time datetime="2025-10">Oct 2025</time></p>
-              </header>
-              <ul class="role-points">
+              <p class="role-date"><time datetime="2021-12">Dec 2021</time> — <time datetime="2025-10">Oct 2025</time></p>
+              <div>
+                <h3>Senior Software Developer, Team Lead</h3>
+                <p class="role-company">Vonnue Innovations Pvt Ltd <span>· Sultan Bathery, Kerala</span></p>
+                <ul>
                 <li>Led a <strong>6-member</strong> engineering team through the build and production launch of 2 full-stack applications.</li>
                 <li>Delivered <strong>7+ projects</strong> for global clients including Grab, SES and Robert Bosch, working directly with business leaders and designers.</li>
                 <li>Designed PostgreSQL schemas and Node.js/Express APIs in TypeScript, using Redis caching and query optimisation to cut response times and database load.</li>
@@ -287,123 +199,88 @@
                 <li>Cut listing-page load time by <strong>~25%</strong> by restructuring the component tree and removing re-renders found with React Profiler.</li>
                 <li>Improved CI/CD (GitHub Actions, GitLab CI), code quality and testing — reducing deployment time by <strong>40%</strong>.</li>
               </ul>
+              </div>
             </article>
-
             <article class="role reveal" id="role-freelance">
-              <header class="role-head">
-                <div>
-                  <h3 class="role-title">Software Developer</h3>
-                  <p class="role-company">Freelance <span>· Palakkad, Kerala</span></p>
-                </div>
-                <p class="role-date"><time datetime="2019-02">Feb 2019</time> — <time datetime="2021-12">Dec 2021</time></p>
-              </header>
-              <ul class="role-points">
+              <p class="role-date"><time datetime="2019-02">Feb 2019</time> — <time datetime="2021-12">Dec 2021</time></p>
+              <div>
+                <h3>Software Developer</h3>
+                <p class="role-company">Freelance <span>· Palakkad, Kerala</span></p>
+                <ul>
                 <li>Owned delivery end to end for 2 clients — requirements, architecture, build and deployment — shipping both MVPs and production-ready apps.</li>
                 <li>Designed and built 2 complete SaaS platforms with React and Node.js, working remotely with stakeholders to turn business needs into technical solutions.</li>
               </ul>
+              </div>
             </article>
-
-            <article class="role role-edu reveal" id="role-edu">
-              <header class="role-head">
-                <div>
-                  <h3 class="role-title">B.Tech, Mechanical Engineering</h3>
-                  <p class="role-company">National Institute of Technology Calicut <span>· Kerala, India</span></p>
-                </div>
-                <p class="role-date"><time datetime="2018">2018</time></p>
-              </header>
+            <article class="role reveal" id="role-edu">
+              <p class="role-date"><time datetime="2018">2018</time></p>
+              <div>
+                <h3>B.Tech, Mechanical Engineering</h3>
+                <p class="role-company">National Institute of Technology Calicut <span>· Kerala, India</span></p>
+                
+              </div>
             </article>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- SKILLS -->
-    <section class="section" id="skills" aria-labelledby="skills-title">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="label" data-scramble>03 — Skills</p>
-          <h2 class="section-title reveal" id="skills-title">What I work <em>with</em></h2>
-        </header>
+          <h3 class="title-sm sub reveal">Tools I reach for</h3>
+          <div class="tech-row reveal">
+            <h4>Front end</h4>
+            <div><ul class="tech"><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#typescript"/></svg>TypeScript</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#javascript"/></svg>JavaScript</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#react"/></svg>React</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#react"/></svg>React Native</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#nextdotjs"/></svg>Next.js</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#angular"/></svg>Angular</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#redux"/></svg>Redux</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#tailwindcss"/></svg>Tailwind CSS</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#storybook"/></svg>Storybook</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#vite"/></svg>Vite</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#html5"/></svg>HTML5</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#css"/></svg>CSS</li></ul><p class="tech-more">Also WCAG accessibility, React Profiler.</p></div>
+          </div>
+          <div class="tech-row reveal">
+            <h4>Back end</h4>
+            <div><ul class="tech"><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#nodedotjs"/></svg>Node.js</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#express"/></svg>Express.js</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#graphql"/></svg>GraphQL</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#postgresql"/></svg>PostgreSQL</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#mysql"/></svg>MySQL</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#mongodb"/></svg>MongoDB</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#redis"/></svg>Redis</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#apachekafka"/></svg>Kafka</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#python"/></svg>Python</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#auth0"/></svg>Auth0</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#jsonwebtokens"/></svg>JWT</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#langchain"/></svg>LangChain</li></ul><p class="tech-more">Also REST APIs, microservices, serverless (AWS Lambda), query optimisation, Domain-Driven Design, event-driven architecture, offline-first sync, OAuth 2.0, OpenAI API, fine-tuning small language models with evaluation, OCR data extraction.</p></div>
+          </div>
+          <div class="tech-row reveal">
+            <h4>Testing and delivery</h4>
+            <div><ul class="tech"><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#jest"/></svg>Jest</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#testinglibrary"/></svg>Testing Library</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#sentry"/></svg>Sentry</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#aws"/></svg>AWS</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#googlecloud"/></svg>GCP</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#docker"/></svg>Docker</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#kubernetes"/></svg>Kubernetes</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#firebase"/></svg>Firebase</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#githubactions"/></svg>GitHub Actions</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#gitlab"/></svg>GitLab CI</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#nx"/></svg>Nx</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#lerna"/></svg>Lerna</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#webpack"/></svg>Webpack</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#eslint"/></svg>ESLint</li><li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#prettier"/></svg>Prettier</li></ul><p class="tech-more">Also Playwright, integration testing, monorepos, code reviews, Agile/Scrum, remote collaboration.</p></div>
+          </div>
+        </section>
 
-        <dl class="skills">
-          <div class="skill reveal"><dt>Languages</dt><dd>TypeScript, JavaScript (ES6+), Python, HTML5, CSS</dd></div>
-          <div class="skill reveal"><dt>Frontend</dt><dd>React, Next.js, React Native, Angular, Redux, Tailwind CSS, Storybook, Vite</dd></div>
-          <div class="skill reveal"><dt>Backend</dt><dd>Node.js, Express.js, REST APIs, GraphQL, microservices, serverless (AWS Lambda)</dd></div>
-          <div class="skill reveal"><dt>Data &amp; messaging</dt><dd>PostgreSQL, MySQL, MongoDB, Redis, Kafka, query optimisation</dd></div>
-          <div class="skill reveal"><dt>Testing &amp; monitoring</dt><dd>Jest, React Testing Library, Playwright, integration testing, Sentry, React Profiler</dd></div>
-          <div class="skill reveal"><dt>Cloud &amp; DevOps</dt><dd>AWS, GCP, Docker, Kubernetes (basics), Firebase, GitHub Actions, GitLab CI</dd></div>
-          <div class="skill reveal"><dt>AI &amp; documents</dt><dd>LLM integrations (OpenAI API, LangChain), fine-tuning small language models with evaluation, OCR data extraction</dd></div>
-          <div class="skill reveal"><dt>Architecture &amp; security</dt><dd>Domain-Driven Design, event-driven architecture, offline-first sync, OAuth 2.0, JWT, Auth0</dd></div>
-          <div class="skill reveal"><dt>Practices</dt><dd>Monorepos (Nx, Lerna), Webpack, ESLint, Prettier, code reviews, Agile/Scrum, WCAG, remote collaboration</dd></div>
-        </dl>
-      </div>
-    </section>
+        <!-- ARTICLES: latest 3 posts, newest first. Copy one <li class="post-item"> per post (see BLOG.md). -->
+        <section class="section" id="writing" data-time="night" aria-labelledby="writing-title">
+          <h2 class="title reveal" id="writing-title">Writing</h2>
+          <ol class="posts">
+            <li class="post-item reveal">
+              <a class="post-link" href="/blog/agentic-ticket-chatbot">
+                <time class="post-date" datetime="2026-12-21">21 Dec 2026</time>
+                <span>
+                  <span class="post-title">What’s blocking the release? Building an agentic ticket chatbot for Discord and Slack</span>
+                  <span class="post-summary">A chatbot that reads, creates and updates tickets from plain English inside Discord and Slack — and why the guardrails around the model matter most.</span>
+                </span>
+              </a>
+            </li>
+            <li class="posts-empty">First articles coming soon.</li>
+          </ol>
+          <a class="btn more" href="/blog">All articles</a>
+        </section>
 
-    <!-- WRITING: latest 3 posts, newest first. Copy one <li class="post-item"> per post (see BLOG.md). -->
-    <section class="section" id="writing" aria-labelledby="writing-title">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="label" data-scramble>04 — Writing</p>
-          <h2 class="section-title reveal" id="writing-title">Technical <em>notes</em></h2>
-        </header>
-
-        <ol class="posts">
-          <li class="post-item reveal">
-            <a class="post-link" href="/blog/agentic-ticket-chatbot" data-cursor="Read">
-              <time class="post-date" datetime="2026-12-21">21 Dec 2026</time>
-              <span class="post-title">What’s blocking the release? Building an agentic ticket chatbot for Discord and Slack</span>
-              <span class="post-arrow" aria-hidden="true">→</span>
-              <span class="post-summary">A chatbot that reads, creates and updates tickets from plain English inside Discord and Slack — and why the guardrails around the model matter most.</span>
-              <ul class="post-meta"><li>AI agents</li><li>Chatbots</li><li>Discord</li><li>Slack</li></ul>
-            </a>
-          </li>
-          <li class="posts-empty"><strong>First articles coming soon.</strong>Notes on full stack engineering, architecture and the things I build.</li>
-        </ol>
-
-        <div class="posts-more reveal">
-          <a class="pill" href="/blog" data-cursor="Read">
-            <span class="pill-text">All articles</span>
-            <span class="pill-icon" aria-hidden="true"><i>→</i><i>→</i></span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <p class="label" data-scramble>05 — Contact</p>
-        <h2 class="contact-title reveal" id="contact-title">Let's work <em>together.</em></h2>
-        <p class="contact-lede reveal">Open to senior full stack and senior software engineering roles, and to consulting work — remote or in Kerala. Email is the fastest way to reach me.</p>
-        <a class="contact-email reveal" href="mailto:srrgkp65@gmail.com" data-cursor="Write">
-          <span class="contact-email-text">srrgkp65@gmail.com</span>
-          <span class="contact-email-arrow" aria-hidden="true">→</span>
-        </a>
-        <div class="contact-actions reveal">
-          <button class="pill pill-solid" type="button" id="copyEmail" data-email="srrgkp65@gmail.com" data-cursor="Copy">
-            <span class="pill-text">Copy email</span>
-            <span class="pill-icon" aria-hidden="true"><i>+</i><i>✓</i></span>
-          </button>
-          <a class="pill" href="/assets/Sreerag_KP_Resume.pdf" download="Sreerag_KP_Resume.pdf" data-cursor="PDF">
-            <span class="pill-text">Download resume</span>
-            <span class="pill-icon" aria-hidden="true"><i>↓</i><i>↓</i></span>
-          </a>
-          <a class="text-link" href="https://www.linkedin.com/in/sreerag-kp-skp/" target="_blank" rel="noopener noreferrer" data-cursor="Open">LinkedIn <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="https://github.com/iamsreeragkp" target="_blank" rel="noopener noreferrer" data-cursor="Open">GitHub <span aria-hidden="true">↗</span></a>
-        </div>
-        <p class="toast" id="toast" role="status" aria-live="polite"></p>
-      </div>
-    </section>
-  </main>
+        <!-- CONTACT -->
+        <section class="section contact" id="contact" aria-labelledby="contact-title">
+          <div>
+            <h2 class="title" id="contact-title">Have something to build?</h2>
+            <p class="contact-lede">I'm open to senior full stack and software engineering roles, and to consulting work, remote or in Kerala. Email is the fastest way to reach me.</p>
+          </div>
+          <div>
+            <a class="contact-email" href="mailto:srrgkp65@gmail.com">srrgkp65@gmail.com</a>
+            <div class="contact-links">
+              <button class="link" type="button" id="copyEmail" data-email="srrgkp65@gmail.com" aria-live="polite">Copy email</button>
+              <a class="link" href="https://www.linkedin.com/in/sreerag-kp-skp/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#linkedin"/></svg>LinkedIn</a>
+              <a class="link" href="https://github.com/iamsreeragkp" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#github"/></svg>GitHub</a>
+            </div>
+          </div>
+        </section>
+      </main>
+  </div>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <small>© <span id="year">2026</span> Sreerag KP</small>
-      <small class="footer-mid">Kerala, India · <span id="clock2">--:--</span> IST</small>
-      <a href="#top" data-cursor="Top">Back to top <span aria-hidden="true">↑</span></a>
-    </div>
+    <p>© <span id="year">2026</span> Sreerag KP</p>
+    <a class="link" href="#top">Back to top</a>
   </footer>
 
-  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/vendor/gsap.min.js" defer></script>
+  <script src="/assets/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="/assets/js/scene.js?v=8" defer></script>
+  <script src="/assets/js/main.js?v=8" defer></script>
 </body>
 </html>
